@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  
+  --color-glass-light: rgba(255, 255, 255, 0.45);
+  --color-glass-dark: rgba(15, 23, 42, 0.45);
+  --color-glass-border-light: rgba(255, 255, 255, 0.3);
+  --color-glass-border-dark: rgba(255, 255, 255, 0.08);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 12s linear infinite;
+  --animate-rain: rain 1.5s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes rain {
+    0% { transform: translateY(-4px); opacity: 0.4; }
+    50% { transform: translateY(4px); opacity: 1; }
+    100% { transform: translateY(-4px); opacity: 0.4; }
+  }
+}
+
+/* Base Body Styles */
+html, body {
+  font-family: var(--font-sans);
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s ease;
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  @apply bg-slate-50 text-slate-800 antialiased overflow-x-hidden;
+}
+
+body.dark {
+  @apply bg-slate-950 text-slate-100;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-800 rounded-full hover:bg-slate-400 dark:hover:bg-slate-700 transition-colors;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background-color: var(--color-glass-light);
+  border: 1px solid var(--color-glass-border-light);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .glass-panel {
+  background-color: var(--color-glass-dark);
+  border: 1px solid var(--color-glass-border-dark);
+}
+
+.glass-panel-hover {
+  @apply hover:shadow-xl hover:scale-[1.01] hover:border-slate-300/40 dark:hover:border-slate-700/40 active:scale-[0.99];
+}
+
+/* Dynamic Weather Background Gradients */
+.bg-weather-clear {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+}
+.dark .bg-weather-clear {
+  background: linear-gradient(135deg, #075985 0%, #0c4a6e 100%);
+}
+
+.bg-weather-clouds {
+  background: linear-gradient(135deg, #94a3b8 0%, #475569 100%);
+}
+.dark .bg-weather-clouds {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+}
+
+.bg-weather-rain {
+  background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+}
+.dark .bg-weather-rain {
+  background: linear-gradient(135deg, #1e40af 0%, #1e1b4b 100%);
+}
+
+.bg-weather-drizzle {
+  background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+}
+.dark .bg-weather-drizzle {
+  background: linear-gradient(135deg, #0369a1 0%, #172554 100%);
+}
+
+.bg-weather-snow {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+}
+.dark .bg-weather-snow {
+  background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+}
+
+.bg-weather-thunder {
+  background: linear-gradient(135deg, #581c87 0%, #1e1b4b 100%);
+}
+.dark .bg-weather-thunder {
+  background: linear-gradient(135deg, #3b0764 0%, #030712 100%);
+}
+
+.bg-weather-mist {
+  background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+}
+.dark .bg-weather-mist {
+  background: linear-gradient(135deg, #334155 0%, #0f172a 100%);
+}
+
+/* Skeleton Loading Shimmer */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0.3) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 2s infinite;
+}
+
+.dark .skeleton-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0) 0%,
+    rgba(255, 255, 255, 0.03) 20%,
+    rgba(255, 255, 255, 0.08) 60%,
+    rgba(15, 23, 42, 0) 100%
+  );
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
